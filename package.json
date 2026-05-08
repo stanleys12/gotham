@@ -1,0 +1,28 @@
+{
+  "name": "aegis",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "services/*",
+    "services/ingestion/*",
+    "services/ai/*",
+    "shared/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm:dev:*\" \"npm run dev --workspace=web\"",
+    "dev:api": "npm run dev --workspace=api-gateway",
+    "dev:ingest": "npm run dev --workspace=simulated-ingestor",
+    "dev:graph": "npm run dev --workspace=graph-service",
+    "dev:ai": "npm run dev --workspace=summarization-agent",
+    "dev:alert": "npm run dev --workspace=alert-engine",
+    "dev:geo": "npm run dev --workspace=geo-service",
+    "dev:auth": "npm run dev --workspace=auth-service",
+    "dev:lite": "concurrently \"npm:dev:auth\" \"npm:dev:api\" \"npm:dev:ingest\" \"npm run dev --workspace=web\"",
+    "build": "npm run build --workspaces --if-present",
+    "start": "npm run start --workspaces --if-present"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

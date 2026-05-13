@@ -18,7 +18,9 @@
     "dev:alert": "npm run dev --workspace=alert-engine",
     "dev:geo": "npm run dev --workspace=geo-service",
     "dev:auth": "npm run dev --workspace=auth-service",
-    "dev:lite": "concurrently \"npm:dev:auth\" \"npm:dev:api\" \"npm:dev:ingest\" \"npm run dev --workspace=web\"",
+    "dev:live": "npm run dev --workspace=live-ingestor",
+    "dev:news": "npm run dev --workspace=news-ingestor",
+    "lite": "concurrently \"npm:dev:auth\" \"npm:dev:api\" \"npm:dev:news\" \"npm run dev --workspace=web\"",
     "build": "npm run build --workspaces --if-present",
     "start": "npm run start --workspaces --if-present"
   },

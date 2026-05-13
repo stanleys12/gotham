@@ -121,7 +121,10 @@ export default function Globe({ events, onSelectEntity }: GlobeProps) {
       
       const color = entityType === 'aircraft' ? Cesium.Color.CYAN 
         : entityType === 'ship' ? Cesium.Color.ORANGE
+        : entityType === 'news' ? Cesium.Color.MAGENTA
         : Cesium.Color.RED;
+
+      const size = entityType === 'news' ? 12 : 8;
 
       if (entitiesMap.current.has(entityId)) {
         const entity = entitiesMap.current.get(entityId)!;
@@ -131,15 +134,15 @@ export default function Globe({ events, onSelectEntity }: GlobeProps) {
           id: entityId,
           position: Cesium.Cartesian3.fromDegrees(location.lng, location.lat, location.alt || 0),
           point: {
-            pixelSize: 8,
+            pixelSize: size,
             color,
             outlineColor: Cesium.Color.WHITE,
             outlineWidth: 1,
           },
           label: {
-            text: entityId,
-            font: '12px Inter, sans-serif',
-            fillColor: Cesium.Color.WHITE,
+            text: entityType === 'news' ? 'BREAKING NEWS' : entityId,
+            font: entityType === 'news' ? 'bold 14px Inter, sans-serif' : '12px Inter, sans-serif',
+            fillColor: entityType === 'news' ? Cesium.Color.MAGENTA : Cesium.Color.WHITE,
             style: Cesium.LabelStyle.FILL_AND_OUTLINE,
             outlineWidth: 2,
             verticalOrigin: Cesium.VerticalOrigin.BOTTOM,

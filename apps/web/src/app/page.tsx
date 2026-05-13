@@ -122,19 +122,93 @@ export default function Home() {
             <h2 style={{ margin: 0, fontSize: '18px', color: '#60a5fa', textTransform: 'uppercase' }}>{selectedEntityData.entityId}</h2>
             <div style={{ fontSize: '12px', color: '#9ca3af', marginBottom: '20px' }}>Type: {selectedEntityData.entityType}</div>
             
-            <div style={{ marginBottom: '20px' }}>
-              <div style={{ fontSize: '10px', color: '#6b7280', textTransform: 'uppercase' }}>Current Location</div>
-              <div style={{ fontSize: '14px', fontFamily: 'monospace' }}>
-                {selectedEntityData.location.lat.toFixed(4)}, {selectedEntityData.location.lng.toFixed(4)}
-              </div>
-            </div>
+            {selectedEntityData.entityType === 'news' ? (
+              <>
+                <div style={{ marginBottom: '20px', marginTop: '10px' }}>
+                  <div style={{ fontSize: '10px', color: '#6b7280', textTransform: 'uppercase' }}>News Source</div>
+                  <div style={{ fontSize: '14px', fontWeight: 'bold', color: '#fcd34d' }}>{selectedEntityData.metadata?.source || 'Global News'}</div>
+                </div>
 
-            <div style={{ marginBottom: '20px' }}>
-              <div style={{ fontSize: '10px', color: '#6b7280', textTransform: 'uppercase' }}>Activity Description</div>
-              <div style={{ fontSize: '12px', color: '#e5e7eb' }}>
-                {selectedEntityData.metadata?.description || 'No description available.'}
-              </div>
-            </div>
+                <div style={{ marginBottom: '20px' }}>
+                  <div style={{ fontSize: '10px', color: '#6b7280', textTransform: 'uppercase' }}>Headline</div>
+                  <div style={{ fontSize: '16px', color: '#ffffff', lineHeight: 1.4, marginTop: '4px', fontWeight: 'bold' }}>
+                    {selectedEntityData.metadata?.title || 'No headline'}
+                  </div>
+                </div>
+
+                <div style={{ marginBottom: '20px' }}>
+                  <div style={{ fontSize: '10px', color: '#6b7280', textTransform: 'uppercase' }}>Summary</div>
+                  <div style={{ fontSize: '13px', color: '#d1d5db', lineHeight: 1.5, marginTop: '4px' }}>
+                    {selectedEntityData.metadata?.description || 'No snippet available.'}
+                  </div>
+                </div>
+
+                <div style={{ marginBottom: '20px' }}>
+                  <div style={{ fontSize: '10px', color: '#6b7280', textTransform: 'uppercase' }}>Location Match</div>
+                  <div style={{ fontSize: '14px', fontFamily: 'monospace', color: '#34d399', marginTop: '4px' }}>
+                    {selectedEntityData.metadata?.matchedLocation || 'Unknown'}
+                  </div>
+                </div>
+
+                {selectedEntityData.metadata?.link && (
+                  <a href={selectedEntityData.metadata.link} target="_blank" rel="noreferrer" style={{ display: 'block', width: '100%', padding: '10px', backgroundColor: '#3b82f6', color: 'white', textAlign: 'center', borderRadius: '4px', textDecoration: 'none', fontSize: '12px', fontWeight: 'bold', marginBottom: '20px' }}>
+                    READ FULL STORY
+                  </a>
+                )}
+              </>
+            ) : (
+              <>
+                <div style={{ marginBottom: '20px' }}>
+                  <div style={{ fontSize: '10px', color: '#6b7280', textTransform: 'uppercase' }}>Current Location</div>
+                  <div style={{ fontSize: '14px', fontFamily: 'monospace', color: '#e5e7eb' }}>
+                    {selectedEntityData.location.lat.toFixed(4)}, {selectedEntityData.location.lng.toFixed(4)}
+                  </div>
+                </div>
+
+                <div style={{ marginBottom: '20px' }}>
+                  <div style={{ fontSize: '10px', color: '#6b7280', textTransform: 'uppercase' }}>Flight Details</div>
+                  
+                  <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '8px' }}>
+                    <span style={{ fontSize: '12px', color: '#9ca3af' }}>Est. Route:</span>
+                    <span style={{ fontSize: '12px', color: '#60a5fa', fontWeight: 'bold' }}>{selectedEntityData.metadata?.route || 'Unknown'}</span>
+                  </div>
+                  
+                  <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '4px' }}>
+                    <span style={{ fontSize: '12px', color: '#9ca3af' }}>Origin Country:</span>
+                    <span style={{ fontSize: '12px', color: '#e5e7eb' }}>{selectedEntityData.metadata?.originCountry || 'Unknown'}</span>
+                  </div>
+                  
+                  <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '4px' }}>
+                    <span style={{ fontSize: '12px', color: '#9ca3af' }}>Status:</span>
+                    <span style={{ fontSize: '12px', color: selectedEntityData.metadata?.status === 'CLIMBING' ? '#34d399' : selectedEntityData.metadata?.status === 'DESCENDING' ? '#f87171' : '#e5e7eb' }}>
+                      {selectedEntityData.metadata?.status || 'UNKNOWN'}
+                    </span>
+                  </div>
+                </div>
+
+                <div style={{ marginBottom: '20px' }}>
+                  <div style={{ fontSize: '10px', color: '#6b7280', textTransform: 'uppercase', marginBottom: '8px' }}>Telemetry</div>
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
+                    <div style={{ backgroundColor: '#111827', padding: '8px', borderRadius: '4px' }}>
+                      <div style={{ fontSize: '10px', color: '#6b7280' }}>ALTITUDE</div>
+                      <div style={{ fontSize: '14px', fontFamily: 'monospace', color: '#e5e7eb' }}>{selectedEntityData.location.alt} m</div>
+                    </div>
+                    <div style={{ backgroundColor: '#111827', padding: '8px', borderRadius: '4px' }}>
+                      <div style={{ fontSize: '10px', color: '#6b7280' }}>SPEED</div>
+                      <div style={{ fontSize: '14px', fontFamily: 'monospace', color: '#e5e7eb' }}>{selectedEntityData.metadata?.speed || 0} km/h</div>
+                    </div>
+                    <div style={{ backgroundColor: '#111827', padding: '8px', borderRadius: '4px' }}>
+                      <div style={{ fontSize: '10px', color: '#6b7280' }}>HEADING</div>
+                      <div style={{ fontSize: '14px', fontFamily: 'monospace', color: '#e5e7eb' }}>{selectedEntityData.metadata?.heading || 0}°</div>
+                    </div>
+                    <div style={{ backgroundColor: '#111827', padding: '8px', borderRadius: '4px' }}>
+                      <div style={{ fontSize: '10px', color: '#6b7280' }}>TRANSPONDER</div>
+                      <div style={{ fontSize: '14px', fontFamily: 'monospace', color: '#e5e7eb' }}>{selectedEntityData.metadata?.icao24 || 'N/A'}</div>
+                    </div>
+                  </div>
+                </div>
+              </>
+            )}
 
             <div style={{ marginBottom: '20px' }}>
               <div style={{ fontSize: '10px', color: '#6b7280', textTransform: 'uppercase' }}>Intelligence Links</div>

@@ -33,9 +33,9 @@ async function runKafkaConsumer() {
   await consumer.connect();
   console.log('Connected to Kafka');
   
-  await consumer.subscribe({ topic: 'entity.events', fromBeginning: false });
-  await consumer.subscribe({ topic: 'relationship.extracted', fromBeginning: false });
-  await consumer.subscribe({ topic: 'system.alerts', fromBeginning: false });
+  await consumer.subscribe({ topic: 'entity.events', fromBeginning: true });
+  await consumer.subscribe({ topic: 'relationship.extracted', fromBeginning: true });
+  await consumer.subscribe({ topic: 'system.alerts', fromBeginning: true });
 
   await consumer.run({
     eachMessage: async ({ topic, partition, message }) => {
